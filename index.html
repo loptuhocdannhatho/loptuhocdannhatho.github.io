@@ -2,78 +2,231 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Nhắn tin Lớp Tự Học Đàn Nhà Thờ - Thầy Giang Ghi-no</title>
-<meta name="description" content="Nhắn tin page Lớp Tự Học Đàn Nhà Thờ - Thầy Giang Ghi-no để vào lớp đàn miễn phí.">
+<meta name="description" content="Học đàn thánh ca miễn phí. Nhắn tin page để thầy hướng dẫn vào lớp.">
+<meta property="og:title" content="Lớp Tự Học Đàn Nhà Thờ - Thầy Giang Ghi-no">
+<meta property="og:description" content="Học đàn thánh ca miễn phí. Nhắn tin page để thầy hướng dẫn vào lớp.">
 <style>
-  :root { --nau:#5a3a22; --vang:#c99a3c; --kem:#f7f1e6; }
-  * { box-sizing:border-box; }
-  body { margin:0; font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif; background:var(--kem); color:#2b2118; }
-  .khung { max-width:440px; margin:0 auto; padding:28px 20px 40px; text-align:center; }
-  h1 { font-size:21px; line-height:1.35; margin:6px 0 8px; color:var(--nau); }
-  p { font-size:16px; line-height:1.5; margin:8px 0; }
-  .nut { display:block; width:100%; margin:14px 0 0; padding:16px 12px; border-radius:14px; border:0;
-         font-size:18px; font-weight:700; text-decoration:none; color:#fff; background:#0a7cff; }
-  .nut.phu { background:#fff; color:var(--nau); border:2px solid var(--vang); font-size:16px; }
-  .huong-dan { display:none; margin-top:22px; padding:14px; border-radius:12px; background:#fff; border:1px dashed var(--vang); text-align:left; }
-  .huong-dan b { color:var(--nau); }
-  .nho { font-size:13px; color:#7a6a58; margin-top:22px; }
+  :root{--nau:#5a3a22;--vang:#c99a3c;--kem:#f7f1e6;--xanh:#0a7cff;--xam:#8a8a8a}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--kem);color:#2b2b2b;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+  .wrap{max-width:460px;margin:0 auto;padding:22px 18px 40px;text-align:center}
+  h1{color:var(--nau);font-size:23px;line-height:1.3;margin:6px 0 4px}
+  .sub{font-size:16px;margin:0 0 14px;color:#444}
+  .an{display:none!important}
+
+  /* Nút chọn cách */
+  .chon{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--vang);border-radius:16px;padding:14px 14px;margin:10px 0;font-size:18px;font-weight:700;color:var(--nau);cursor:pointer;font-family:inherit}
+  .chon small{display:block;font-weight:400;font-size:14.5px;color:#666;margin-top:3px}
+  .chon.dang{background:var(--nau);color:#fff;border-color:var(--nau)}
+  .chon.dang small{color:#f1e4cf}
+
+  /* Mũi tên chỉ dấu ⋯ của TikTok (chỉ hiện ở cách 2) */
+  .muiten{position:fixed;top:6px;right:10px;z-index:9;display:flex;align-items:flex-start;gap:6px;pointer-events:none}
+  .muiten .nhan{margin-top:30px;background:var(--nau);color:#fff;font-weight:700;font-size:15px;padding:8px 11px;border-radius:12px;box-shadow:0 3px 10px rgba(0,0,0,.18)}
+  .muiten svg{width:54px;height:70px;animation:nhun 1s ease-in-out infinite}
+  @keyframes nhun{0%,100%{transform:translateY(8px)}50%{transform:translateY(-4px)}}
+
+  .buoc{background:#fff;border-radius:14px;padding:12px;margin:9px 0;text-align:left;display:flex;gap:12px;align-items:center;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+  .so{flex:0 0 34px;height:34px;border-radius:50%;background:var(--vang);color:#fff;font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center}
+  .buoc p{margin:0;font-size:16.5px;line-height:1.4}
+  .buoc b{color:var(--nau)}
+  .saochep{margin:8px 0 2px;background:var(--vang);color:#fff;border:0;border-radius:12px;padding:12px 16px;font-size:16px;font-weight:700;font-family:inherit;cursor:pointer}
+
+  /* Khung điện thoại minh hoạ */
+  .demo{margin:16px auto 4px;width:230px}
+  .dt{position:relative;width:230px;height:400px;border-radius:30px;background:#111;padding:10px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+  .mh{position:relative;width:100%;height:100%;border-radius:22px;overflow:hidden;background:#fff}
+  .canh{position:absolute;inset:0;opacity:0}
+  .s1{animation:s1 9s infinite}.s2{animation:s2 9s infinite}.s3{animation:s3 9s infinite}
+  @keyframes s1{0%,31%{opacity:1}34%,97%{opacity:0}100%{opacity:1}}
+  @keyframes s2{0%,31%{opacity:0}34%,64%{opacity:1}67%,100%{opacity:0}}
+  @keyframes s3{0%,64%{opacity:0}67%,97%{opacity:1}100%{opacity:0}}
+  .phude{position:relative;height:54px;margin-top:12px}
+  .phude div{position:absolute;inset:0;opacity:0;font-size:16px;font-weight:700;color:var(--nau);line-height:1.35}
+  .cham{position:absolute;width:38px;height:38px;border-radius:50%;background:rgba(10,124,255,.45);border:3px solid rgba(10,124,255,.9);opacity:0;pointer-events:none}
+  @keyframes rA{0%,10%{opacity:0;transform:scale(.4)}14%{opacity:1;transform:scale(.7)}24%{opacity:0;transform:scale(1.5)}100%{opacity:0}}
+  @keyframes rB{0%,47%{opacity:0;transform:scale(.4)}51%{opacity:1;transform:scale(.7)}61%{opacity:0;transform:scale(1.5)}100%{opacity:0}}
+  @keyframes hien{0%,74%{opacity:0;transform:translateY(8px)}78%,97%{opacity:1;transform:translateY(0)}100%{opacity:0}}
+
+  /* Cảnh chung */
+  .thanh{height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;border-bottom:1px solid #eee;font-weight:700;font-size:13px;color:#111;background:#fff;position:relative}
+  .thanh .ba{font-size:22px;letter-spacing:1px;line-height:1;position:relative}
+  .nd{background:var(--kem);height:calc(100% - 44px);padding:16px 12px}
+  .nd .g{height:10px;border-radius:5px;background:#e4d8c3;margin:9px 0}
+  .avt{flex:0 0 32px;width:32px;height:32px;border-radius:50%;background:var(--nau);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:12px}
+  .ten{font-size:11.5px;font-weight:700;text-align:left;line-height:1.25;color:#111}
+  .ten small{display:block;font-weight:400;color:#777}
+  .tren{height:52px;display:flex;align-items:center;gap:8px;padding:0 10px;background:#fff;border-bottom:1px solid #eee}
+  .chat{position:absolute;left:0;right:0;top:52px;bottom:48px;background:#fff}
+  .bong{position:absolute;right:10px;bottom:12px;background:var(--xanh);color:#fff;border-radius:16px;padding:8px 12px;font-size:13px;opacity:0;animation:hien 9s infinite}
+  .go{position:absolute;left:8px;right:8px;bottom:8px;height:32px;border-radius:16px;background:#f0f2f5;font-size:12px;color:#888;display:flex;align-items:center;padding:0 12px}
+
+  /* Cách 1: tìm page */
+  .tim{margin:10px;height:34px;border-radius:17px;background:#f0f2f5;display:flex;align-items:center;padding:0 12px;font-size:12.5px;color:#111;text-align:left;overflow:hidden;white-space:nowrap}
+  .tim .chu{display:inline-block;overflow:hidden;white-space:nowrap;vertical-align:bottom;width:0;animation:go 9s infinite steps(22)}
+  @keyframes go{0%,6%{width:0}26%,100%{width:150px}}
+  .tim .kinh{margin-right:6px;color:#666}
+  .kq{display:flex;align-items:center;gap:8px;margin:6px 10px;padding:8px;border-radius:10px;position:relative}
+  .kq.nhay{animation:nen 9s infinite}
+  @keyframes nen{0%,40%{background:transparent}45%,62%{background:#fff3d6}100%{background:transparent}}
+  .kq .x{height:9px;border-radius:5px;background:#e8e8e8;width:120px}
+  .bia{height:70px;background:linear-gradient(135deg,#7a5434,#c99a3c)}
+  .tt{display:flex;flex-direction:column;align-items:center;margin-top:-22px}
+  .tt .avt{width:46px;height:46px;flex-basis:46px;border:3px solid #fff;font-size:15px}
+  .tt .ten{text-align:center;margin-top:6px;font-size:12px}
+  .nutnt{position:relative;margin:12px auto 0;width:150px;height:34px;border-radius:9px;background:var(--xanh);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;animation:sangx 9s infinite}
+  @keyframes sangx{0%,74%{box-shadow:none}78%,94%{box-shadow:0 0 0 5px rgba(10,124,255,.35)}100%{box-shadow:none}}
+  @keyframes rC{0%,76%{opacity:0;transform:scale(.4)}80%{opacity:1;transform:scale(.7)}90%{opacity:0;transform:scale(1.5)}100%{opacity:0}}
+
+  /* Cách 2: ấn link */
+  .mo{position:absolute;inset:0;background:rgba(0,0,0,.35)}
+  .sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:16px 16px 0 0;padding:10px 10px 16px;animation:len 9s infinite}
+  @keyframes len{0%,33%{transform:translateY(100%)}39%,100%{transform:translateY(0)}}
+  .sheet .gach{width:36px;height:4px;border-radius:2px;background:#ddd;margin:0 auto 10px}
+  .muc{height:34px;border-radius:8px;background:#f1f1f1;margin:7px 0}
+  .muc.chonmuc{position:relative;display:flex;align-items:center;padding:0 10px;font-size:13px;font-weight:700;color:#111;background:#fff3d6;border:2px solid var(--vang);animation:sang 9s infinite}
+  @keyframes sang{0%,42%{box-shadow:none}46%,64%{box-shadow:0 0 0 4px rgba(201,154,60,.45)}100%{box-shadow:none}}
+
+  .nut{display:block;width:100%;padding:17px 14px;border-radius:16px;font-size:19px;font-weight:700;text-decoration:none;margin:12px 0}
+  .nut-xanh{background:var(--xanh);color:#fff;box-shadow:0 4px 12px rgba(10,124,255,.3)}
+  .phu{font-size:15px;color:#555;margin:14px 0 0;line-height:1.5}
+  .chan{font-size:14px;color:var(--xam);margin-top:22px}
+  .dang-mo{font-size:18px;color:var(--nau);font-weight:700;margin:10px 0 4px}
+  @media (prefers-reduced-motion:reduce){.muiten svg{animation:none}}
 </style>
 </head>
 <body>
-<div class="khung">
-  <h1>Lớp Tự Học Đàn Nhà Thờ<br>Thầy Giang Ghi-no</h1>
-  <p id="trang-thai">Đang mở Messenger để anh chị nhắn tin cho thầy…</p>
-  <a class="nut" id="nut-messenger" href="https://m.me/1471881272672077">Nhắn tin cho thầy qua Messenger</a>
-  <a class="nut phu" id="nut-trinh-duyet" href="https://m.me/1471881272672077">Mở bằng trình duyệt</a>
-  <div class="huong-dan" id="huong-dan">
-    <p><b>Nếu chưa mở được Messenger:</b></p>
-    <p>Bấm dấu <b>⋯</b> ở góc trên bên phải, chọn <b>Mở trong trình duyệt</b>, rồi bấm nút xanh ở trên.</p>
+
+<!-- ===== Đang mở trong app (TikTok, Facebook, Zalo…): cho khách chọn 1 trong 2 cách ===== -->
+<div id="trongapp" class="an">
+  <div id="muiten" class="muiten an" aria-hidden="true">
+    <div class="nhan">Bấm dấu ⋯ ở đây</div>
+    <svg viewBox="0 0 54 70"><path d="M27 4 L48 30 H35 V66 H19 V30 H6 Z" fill="#c99a3c" stroke="#5a3a22" stroke-width="3" stroke-linejoin="round"/></svg>
   </div>
-  <p class="nho">Học đàn thánh ca miễn phí · Nhắn tin page để thầy hướng dẫn vào lớp</p>
+  <div class="wrap">
+    <h1>Lớp Tự Học Đàn Nhà Thờ<br>Thầy Giang Ghi-no</h1>
+    <p class="sub">Nhắn tin cho thầy để vào lớp học đàn miễn phí.<br>Anh/chị chọn 1 trong 2 cách:</p>
+
+    <button class="chon" id="nut1" type="button">Cách 1: Tìm page trên Facebook<small>Mở Facebook, gõ tên page rồi bấm Nhắn tin</small></button>
+    <button class="chon" id="nut2" type="button">Cách 2: Bấm mở link (nhanh hơn)<small>Bấm dấu ⋯ góc trên, chọn "Mở trong trình duyệt"</small></button>
+
+    <!-- Cách 1 -->
+    <div id="cach1" class="an">
+      <div class="buoc"><div class="so">1</div><p>Mở app <b>Facebook</b> (hoặc <b>Messenger</b>), bấm biểu tượng <b>kính lúp</b> 🔍.</p></div>
+      <div class="buoc"><div class="so">2</div><p>Gõ <b>Lớp Tự Học Đàn Nhà Thờ</b>, chọn page <b>"Lớp Tự Học Đàn Nhà Thờ - Thầy Giang Ghi-no"</b>.</p></div>
+      <div class="buoc"><div class="so">3</div><p>Bấm <b>Nhắn tin</b>, gửi chữ <b>"Vào lớp"</b>. Thầy sẽ hướng dẫn vào lớp.</p></div>
+      <button class="saochep" id="saochep" type="button">Sao chép tên page</button>
+      <div class="demo" aria-label="Minh hoạ cách 1">
+        <div class="dt"><div class="mh">
+          <div class="canh s1">
+            <div class="tim"><span class="kinh">🔍</span><span class="chu">Lớp Tự Học Đàn Nhà Thờ</span></div>
+            <div class="kq"><div class="avt" style="background:#ddd"></div><div class="x"></div></div>
+            <div class="kq"><div class="avt" style="background:#ddd"></div><div class="x" style="width:90px"></div></div>
+          </div>
+          <div class="canh s2">
+            <div class="tim"><span class="kinh">🔍</span>Lớp Tự Học Đàn Nhà Thờ</div>
+            <div class="kq nhay"><div class="avt">GG</div><div class="ten">Lớp Tự Học Đàn Nhà Thờ - Thầy Giang Ghi-no<small>Trang</small></div><span class="cham" style="right:20px;top:6px;animation:rB 9s infinite"></span></div>
+            <div class="kq"><div class="avt" style="background:#ddd"></div><div class="x"></div></div>
+          </div>
+          <div class="canh s3">
+            <div class="bia"></div>
+            <div class="tt"><div class="avt">GG</div><div class="ten">Lớp Tự Học Đàn Nhà Thờ<br>Thầy Giang Ghi-no</div></div>
+            <div class="nutnt">Nhắn tin<span class="cham" style="right:50px;top:-2px;animation:rC 9s infinite"></span></div>
+          </div>
+        </div></div>
+        <div class="phude"><div class="s1">① Bấm kính lúp, gõ tên page</div><div class="s2">② Chọn page Lớp Tự Học Đàn Nhà Thờ</div><div class="s3">③ Bấm "Nhắn tin", gửi chữ "Vào lớp"</div></div>
+      </div>
+    </div>
+
+    <!-- Cách 2 -->
+    <div id="cach2" class="an">
+      <div class="buoc"><div class="so">1</div><p>Bấm dấu <b>⋯</b> ở <b>góc trên bên phải</b> màn hình (chỗ mũi tên vàng).</p></div>
+      <div class="buoc"><div class="so">2</div><p>Chọn <b>"Mở trong trình duyệt"</b>. Messenger sẽ tự mở, anh/chị gửi chữ <b>"Vào lớp"</b> là xong.</p></div>
+      <div class="demo" aria-label="Minh hoạ cách 2">
+        <div class="dt"><div class="mh">
+          <div class="canh s1">
+            <div class="thanh"><span>←</span><span>Trình duyệt web</span><span class="ba">⋯<span class="cham" style="top:-8px;right:-8px;animation:rA 9s infinite"></span></span></div>
+            <div class="nd"><div class="g"></div><div class="g" style="width:70%"></div><div class="g"></div></div>
+          </div>
+          <div class="canh s2">
+            <div class="thanh"><span>←</span><span>Trình duyệt web</span><span class="ba">⋯</span></div>
+            <div class="nd"><div class="g"></div><div class="g" style="width:70%"></div></div>
+            <div class="mo"></div>
+            <div class="sheet"><div class="gach"></div><div class="muc"></div><div class="muc chonmuc">Mở trong trình duyệt<span class="cham" style="top:-4px;right:16px;animation:rB 9s infinite"></span></div><div class="muc"></div></div>
+          </div>
+          <div class="canh s3">
+            <div class="tren"><div class="avt">GG</div><div class="ten">Lớp Tự Học Đàn Nhà Thờ<small>Messenger</small></div></div>
+            <div class="chat"><div class="bong">Vào lớp</div></div>
+            <div class="go">Nhắn tin…</div>
+          </div>
+        </div></div>
+        <div class="phude"><div class="s1">① Bấm dấu ⋯ góc trên bên phải</div><div class="s2">② Chọn "Mở trong trình duyệt"</div><div class="s3">③ Messenger mở ra, gửi chữ "Vào lớp"</div></div>
+      </div>
+    </div>
+
+    <p class="chan">Học đàn thánh ca miễn phí · Thầy hướng dẫn qua page Facebook</p>
+  </div>
 </div>
+
+<!-- ===== Đã mở bằng trình duyệt thật (Chrome, Safari) ===== -->
+<div id="ngoai" class="an">
+  <div class="wrap">
+    <h1>Lớp Tự Học Đàn Nhà Thờ<br>Thầy Giang Ghi-no</h1>
+    <p class="dang-mo">Đang mở Messenger…</p>
+    <p class="sub">Nếu Messenger chưa tự mở, anh/chị bấm nút xanh:</p>
+    <a class="nut nut-xanh" href="https://m.me/1471881272672077">Nhắn tin cho thầy qua Messenger</a>
+    <p class="phu">Gửi chữ <b>"Vào lớp"</b>, thầy hướng dẫn vào lớp miễn phí và gửi thông tin giáo trình.</p>
+    <p class="chan">Học đàn thánh ca miễn phí · Thầy hướng dẫn qua page Facebook</p>
+  </div>
+</div>
+
 <script>
-(function () {
-  var PAGE = '1471881272672077';
-  var MME = 'https://m.me/' + PAGE;
+(function(){
+  var MME = 'https://m.me/1471881272672077';
+  var TEN = 'Lớp Tự Học Đàn Nhà Thờ - Thầy Giang Ghi-no';
   var ua = navigator.userAgent || '';
+  var q = location.search;
   var android = /Android/i.test(ua);
   var ios = /iPhone|iPad|iPod/i.test(ua);
-  // Trình duyệt nằm trong app (TikTok, Facebook, Instagram, Zalo...) không tự mở được Messenger.
-  var trongApp = /TikTok|musical_ly|Bytedance|BytedanceWebview|FBAN|FBAV|Instagram|Zalo|Line\//i.test(ua) || (android && /; wv\)/.test(ua));
-  var nutMess = document.getElementById('nut-messenger');
-  var nutTd = document.getElementById('nut-trinh-duyet');
-  var hd = document.getElementById('huong-dan');
-  var tt = document.getElementById('trang-thai');
+  var appCoTen = /TikTok|musical_ly|Bytedance|BytedanceWebview|trill|FBAN|FBAV|FB_IAB|Instagram|Zalo|Line\//i.test(ua);
+  var trongApp = appCoTen || (android && /; wv\)/.test(ua)) || (ios && !/Safari\//.test(ua));
+  if (/che-do=app/.test(q)) trongApp = true;
+  if (/che-do=ngoai/.test(q)) trongApp = false;
+  function $(id){ return document.getElementById(id); }
 
-  var linkApp = MME, linkTrinhDuyet = MME;
-  if (android) {
-    // Mở thẳng app Messenger qua App Link m.me; không có Messenger thì sang Chrome.
-    var quayVe = location.href.split('#')[0] + '#mo-trinh-duyet';
-    linkApp = 'intent://m.me/' + PAGE + '#Intent;scheme=https;package=com.facebook.orca;S.browser_fallback_url=' +
-              encodeURIComponent(quayVe) + ';end';
-    linkTrinhDuyet = 'intent://m.me/' + PAGE + '#Intent;scheme=https;package=com.android.chrome;end';
-  } else if (ios) {
-    linkApp = 'fb-messenger://user-thread/' + PAGE;
-    linkTrinhDuyet = 'x-safari-https://m.me/' + PAGE;
+  if (!trongApp) {
+    $('ngoai').classList.remove('an');
+    if (!/khong-chuyen=1/.test(q)) setTimeout(function(){ location.href = MME; }, 400);
+    return;
   }
-  nutMess.href = linkApp;
-  nutTd.href = linkTrinhDuyet;
-  if (!android && !ios) nutTd.style.display = 'none';
 
-  if (location.hash === '#mo-trinh-duyet') {
-    // Máy chưa có app Messenger: không tự chuyển nữa, để khách bấm mở bằng trình duyệt.
-    tt.textContent = 'Máy chưa có app Messenger. Bấm "Mở bằng trình duyệt" để nhắn tin cho thầy.';
-    hd.style.display = 'block';
-  } else if (trongApp || android || ios) {
-    setTimeout(function () { window.location.href = linkApp; }, 300);
-    setTimeout(function () {
-      tt.textContent = 'Bấm nút xanh để nhắn tin cho thầy.';
-      if (trongApp) hd.style.display = 'block';
-    }, 2500);
-  } else {
-    window.location.replace(MME);
+  $('trongapp').classList.remove('an');
+  function chon(n){
+    $('cach1').classList.toggle('an', n !== 1);
+    $('cach2').classList.toggle('an', n !== 2);
+    $('muiten').classList.toggle('an', n !== 2);
+    $('nut1').classList.toggle('dang', n === 1);
+    $('nut2').classList.toggle('dang', n === 2);
+    var el = $(n === 1 ? 'cach1' : 'cach2');
+    setTimeout(function(){ el.scrollIntoView({behavior:'smooth', block:'start'}); }, 50);
   }
+  $('nut1').onclick = function(){ chon(1); };
+  $('nut2').onclick = function(){ chon(2); };
+  var m = q.match(/cach=(1|2)/); if (m) chon(+m[1]);
+
+  $('saochep').onclick = function(){
+    var nut = this;
+    function xong(){ nut.textContent = 'Đã sao chép ✓'; setTimeout(function(){ nut.textContent = 'Sao chép tên page'; }, 2500); }
+    function cu(){
+      var t = document.createElement('textarea'); t.value = TEN; t.style.position = 'fixed'; t.style.opacity = '0';
+      document.body.appendChild(t); t.select();
+      try { document.execCommand('copy'); xong(); } catch(e) { nut.textContent = TEN; }
+      document.body.removeChild(t);
+    }
+    try { navigator.clipboard.writeText(TEN).then(xong, cu); } catch(e) { cu(); }
+  };
 })();
 </script>
 </body>
