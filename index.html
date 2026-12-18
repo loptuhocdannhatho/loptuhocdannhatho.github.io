@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nhắn tin Lớp Tự Học Đàn Nhà Thờ - Thầy Giang Ghi-no</title>
+<meta name="description" content="Nhắn tin page Lớp Tự Học Đàn Nhà Thờ - Thầy Giang Ghi-no để vào lớp đàn miễn phí.">
+<style>
+  :root { --nau:#5a3a22; --vang:#c99a3c; --kem:#f7f1e6; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif; background:var(--kem); color:#2b2118; }
+  .khung { max-width:440px; margin:0 auto; padding:28px 20px 40px; text-align:center; }
+  h1 { font-size:21px; line-height:1.35; margin:6px 0 8px; color:var(--nau); }
+  p { font-size:16px; line-height:1.5; margin:8px 0; }
+  .nut { display:block; width:100%; margin:14px 0 0; padding:16px 12px; border-radius:14px; border:0;
+         font-size:18px; font-weight:700; text-decoration:none; color:#fff; background:#0a7cff; }
+  .nut.phu { background:#fff; color:var(--nau); border:2px solid var(--vang); font-size:16px; }
+  .huong-dan { display:none; margin-top:22px; padding:14px; border-radius:12px; background:#fff; border:1px dashed var(--vang); text-align:left; }
+  .huong-dan b { color:var(--nau); }
+  .nho { font-size:13px; color:#7a6a58; margin-top:22px; }
+</style>
+</head>
+<body>
+<div class="khung">
+  <h1>Lớp Tự Học Đàn Nhà Thờ<br>Thầy Giang Ghi-no</h1>
+  <p id="trang-thai">Đang mở Messenger để anh chị nhắn tin cho thầy…</p>
+  <a class="nut" id="nut-messenger" href="https://m.me/1471881272672077">Nhắn tin cho thầy qua Messenger</a>
+  <a class="nut phu" id="nut-trinh-duyet" href="https://m.me/1471881272672077">Mở bằng trình duyệt</a>
+  <div class="huong-dan" id="huong-dan">
+    <p><b>Nếu chưa mở được Messenger:</b></p>
+    <p>Bấm dấu <b>⋯</b> ở góc trên bên phải, chọn <b>Mở trong trình duyệt</b>, rồi bấm nút xanh ở trên.</p>
+  </div>
+  <p class="nho">Học đàn thánh ca miễn phí · Nhắn tin page để thầy hướng dẫn vào lớp</p>
+</div>
+<script>
+(function () {
+  var PAGE = '1471881272672077';
+  var MME = 'https://m.me/' + PAGE;
+  var ua = navigator.userAgent || '';
+  var android = /Android/i.test(ua);
+  var ios = /iPhone|iPad|iPod/i.test(ua);
+  // Trình duyệt nằm trong app (TikTok, Facebook, Instagram, Zalo...) không tự mở được Messenger.
+  var trongApp = /TikTok|musical_ly|Bytedance|BytedanceWebview|FBAN|FBAV|Instagram|Zalo|Line\//i.test(ua) || (android && /; wv\)/.test(ua));
+  var nutMess = document.getElementById('nut-messenger');
+  var nutTd = document.getElementById('nut-trinh-duyet');
+  var hd = document.getElementById('huong-dan');
+  var tt = document.getElementById('trang-thai');
+
+  var linkApp = MME, linkTrinhDuyet = MME;
+  if (android) {
+    // Mở thẳng app Messenger qua App Link m.me; không có Messenger thì sang Chrome.
+    var quayVe = location.href.split('#')[0] + '#mo-trinh-duyet';
+    linkApp = 'intent://m.me/' + PAGE + '#Intent;scheme=https;package=com.facebook.orca;S.browser_fallback_url=' +
+              encodeURIComponent(quayVe) + ';end';
+    linkTrinhDuyet = 'intent://m.me/' + PAGE + '#Intent;scheme=https;package=com.android.chrome;end';
+  } else if (ios) {
+    linkApp = 'fb-messenger://user-thread/' + PAGE;
+    linkTrinhDuyet = 'x-safari-https://m.me/' + PAGE;
+  }
+  nutMess.href = linkApp;
+  nutTd.href = linkTrinhDuyet;
+  if (!android && !ios) nutTd.style.display = 'none';
+
+  if (location.hash === '#mo-trinh-duyet') {
+    // Máy chưa có app Messenger: không tự chuyển nữa, để khách bấm mở bằng trình duyệt.
+    tt.textContent = 'Máy chưa có app Messenger. Bấm "Mở bằng trình duyệt" để nhắn tin cho thầy.';
+    hd.style.display = 'block';
+  } else if (trongApp || android || ios) {
+    setTimeout(function () { window.location.href = linkApp; }, 300);
+    setTimeout(function () {
+      tt.textContent = 'Bấm nút xanh để nhắn tin cho thầy.';
+      if (trongApp) hd.style.display = 'block';
+    }, 2500);
+  } else {
+    window.location.replace(MME);
+  }
+})();
+</script>
+</body>
+</html>
