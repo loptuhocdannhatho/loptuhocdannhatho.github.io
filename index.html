@@ -23,7 +23,7 @@
   .chon.dang small{color:#f1e4cf}
 
   /* Mũi tên chỉ dấu ⋯ của TikTok (chỉ hiện ở cách 2) */
-  .muiten{position:fixed;top:6px;right:10px;z-index:9;display:flex;align-items:flex-start;gap:6px;pointer-events:none}
+  .muiten{position:absolute;top:6px;right:10px;z-index:9;display:flex;align-items:flex-start;gap:6px;pointer-events:none}
   .muiten .nhan{margin-top:30px;background:var(--nau);color:#fff;font-weight:700;font-size:15px;padding:8px 11px;border-radius:12px;box-shadow:0 3px 10px rgba(0,0,0,.18)}
   .muiten svg{width:54px;height:70px;animation:nhun 1s ease-in-out infinite}
   @keyframes nhun{0%,100%{transform:translateY(8px)}50%{transform:translateY(-4px)}}
@@ -94,8 +94,6 @@
   .phu{font-size:15px;color:#555;margin:14px 0 0;line-height:1.5}
   .chan{font-size:14px;color:var(--xam);margin-top:22px}
   .dang-mo{font-size:18px;color:var(--nau);font-weight:700;margin:10px 0 4px}
-  #cach1,#cach2{scroll-margin-top:12px}
-  #cach2{scroll-margin-top:112px}
   body.co-muiten #trongapp .wrap{padding-top:96px}
   @media (prefers-reduced-motion:reduce){.muiten svg{animation:none}}
 </style>
@@ -213,8 +211,10 @@
     document.body.classList.toggle('co-muiten', n === 2);
     $('nut1').classList.toggle('dang', n === 1);
     $('nut2').classList.toggle('dang', n === 2);
-    var el = $(n === 1 ? 'cach1' : 'cach2');
-    setTimeout(function(){ el.scrollIntoView({behavior:'smooth', block:'start'}); }, 50);
+    setTimeout(function(){
+      if (n === 2) window.scrollTo({top:0, behavior:'smooth'});
+      else $('cach1').scrollIntoView({behavior:'smooth', block:'start'});
+    }, 50);
   }
   $('nut1').onclick = function(){ chon(1); };
   $('nut2').onclick = function(){ chon(2); };
