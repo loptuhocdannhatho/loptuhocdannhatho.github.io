@@ -94,6 +94,9 @@
   .phu{font-size:15px;color:#555;margin:14px 0 0;line-height:1.5}
   .chan{font-size:14px;color:var(--xam);margin-top:22px}
   .dang-mo{font-size:18px;color:var(--nau);font-weight:700;margin:10px 0 4px}
+  #cach1,#cach2{scroll-margin-top:12px}
+  #cach2{scroll-margin-top:112px}
+  body.co-muiten #trongapp .wrap{padding-top:96px}
   @media (prefers-reduced-motion:reduce){.muiten svg{animation:none}}
 </style>
 </head>
@@ -207,6 +210,7 @@
     $('cach1').classList.toggle('an', n !== 1);
     $('cach2').classList.toggle('an', n !== 2);
     $('muiten').classList.toggle('an', n !== 2);
+    document.body.classList.toggle('co-muiten', n === 2);
     $('nut1').classList.toggle('dang', n === 1);
     $('nut2').classList.toggle('dang', n === 2);
     var el = $(n === 1 ? 'cach1' : 'cach2');
